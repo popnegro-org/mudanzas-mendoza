@@ -106,26 +106,16 @@ jobs:
           SEARCH_URL="${QA_URL%/}/destinos?x-vercel-set-bypass-cookie=true&x-vercel-protection-bypass=${VERCEL_AUTOMATION_BYPASS_SECRET}"
           npx --yes agent-browser@0.37.1 open "$SEARCH_URL"
           npx --yes agent-browser@0.37.1 wait --load networkidle
-          npx --yes agent-browser@0.37.1 eval '(() => {
-            const input=document.querySelector("#destination-search");
-            if (!input) throw new Error("Destination search input is missing");
-            const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
-            setter.call(input,"maipu");
-            input.dispatchEvent(new Event("input",{bubbles:true}));
-            return "search-entered";
-          })()'
+          npx --yes agent-browser@0.37.1 fill "#destination-search" "maipu"
           npx --yes agent-browser@0.37.1 wait 300
           npx --yes agent-browser@0.37.1 eval '(() => {
             const text=document.body.innerText;
             if (!text.includes("1 destino encontrado")) throw new Error("Accent-insensitive destination search failed: " + text.slice(0,1200));
             if (!text.includes("Maipú")) throw new Error("Expected Maipú result is missing");
             if (text.includes("San Rafael")) throw new Error("Unmatched destination leaked into filtered results");
-            const input=document.querySelector("#destination-search");
-            const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
-            setter.call(input,"no-existe-xyz");
-            input.dispatchEvent(new Event("input",{bubbles:true}));
-            return "empty-search-entered";
+            return "filtered-result-ok";
           })()'
+          npx --yes agent-browser@0.37.1 fill "#destination-search" "no-existe-xyz"
           npx --yes agent-browser@0.37.1 wait 300
           npx --yes agent-browser@0.37.1 eval '(() => {
             const emptyText=document.body.innerText;
