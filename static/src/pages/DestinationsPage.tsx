@@ -1,5 +1,6 @@
-import { MapPin, ArrowRight, Building, Mountain, Truck } from "lucide-react";
+import { MapPin, ArrowRight, Building, Mountain, Search, Truck } from "lucide-react";
 import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import { destinations } from "../data/destinations";
 import FormSection from "../components/FormSection";
 
@@ -26,8 +27,18 @@ const REGION_META: Record<string, { icon: typeof MapPin; description: string }> 
 };
 
 export default function DestinationsPage({ handleNavigation }: DestinationsPageProps) {
+  const [query, setQuery] = useState("");
   const regions = Array.from(new Set(destinations.map((d) => d.region)));
-  const departments = destinations.filter((d) => !d.isDistrict);
+  const normalizedQuery = query.trim().toLocaleLowerCase("es-AR");
+  const departments = useMemo(
+    () => destinations.filter((destination) => {
+      if (destination.isDistrict) return false;
+      if (!normalizedQuery) return true;
+      return [destination.name, destination.region, destination.heroSubheadline]
+        .some((value) => value.toLocaleLowerCase("es-AR").includes(normalizedQuery));
+    }),
+    [normalizedQuery],
+  );
 
   return (
     <motion.div
@@ -68,8 +79,33 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
       </section>
 
       <section className="py-16 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {regions.map((region) => {
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="mx-auto max-w-2xl">
+            <label htmlFor="destination-search" className="mb-2 block text-sm font-semibold text-slate-800">
+              Buscar departamento o localidad
+            </label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+              <input
+                id="destination-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Ej. Maipú, San Rafael, Valle de Uco"
+                className="min-h-12 w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-green-600 focus:ring-2 focus:ring-brand-green-600/20"
+                autoComplete="off"
+              />
+            </div>
+            <p className="mt-2 text-sm text-slate-500" aria-live="polite">
+              {departments.length} {departments.length === 1 ? "destino encontrado" : "destinos encontrados"}
+            </p>
+          </div>
+          {departments.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center">
+              <h2 className="font-semibold text-slate-900">No encontramos ese destino</h2>
+              <p className="mt-2 text-sm text-slate-600">Probá con otro nombre o consultanos para confirmar la cobertura.</p>
+            </div>
+          ) : regions.map((region) => {
             const meta = REGION_META[region] ?? {
               icon: MapPin,
               description: "Cobertura local con apoyo operativo en toda la zona.",
