@@ -112,12 +112,22 @@ jobs:
             const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
             setter.call(input,"maipu");
             input.dispatchEvent(new Event("input",{bubbles:true}));
+            return "search-entered";
+          })()'
+          npx --yes agent-browser@0.37.1 wait 300
+          npx --yes agent-browser@0.37.1 eval '(() => {
             const text=document.body.innerText;
-            if (!text.includes("1 destino encontrado")) throw new Error("Accent-insensitive destination search failed");
+            if (!text.includes("1 destino encontrado")) throw new Error("Accent-insensitive destination search failed: " + text.slice(0,1200));
             if (!text.includes("Maipú")) throw new Error("Expected Maipú result is missing");
             if (text.includes("San Rafael")) throw new Error("Unmatched destination leaked into filtered results");
+            const input=document.querySelector("#destination-search");
+            const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
             setter.call(input,"no-existe-xyz");
             input.dispatchEvent(new Event("input",{bubbles:true}));
+            return "empty-search-entered";
+          })()'
+          npx --yes agent-browser@0.37.1 wait 300
+          npx --yes agent-browser@0.37.1 eval '(() => {
             const emptyText=document.body.innerText;
             if (!emptyText.includes("No encontramos ese destino")) throw new Error("Destination empty state is missing");
             if (emptyText.includes("Gran Mendoza") || emptyText.includes("Sur de Mendoza")) throw new Error("Empty region heading remains visible");
