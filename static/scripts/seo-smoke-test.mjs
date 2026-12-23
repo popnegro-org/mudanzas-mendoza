@@ -31,9 +31,10 @@ assert.match(home, /rel="canonical" href="https:\/\/mudanzasmendoza\.com\.ar\/"/
 assert.match(app, /Guía, precios y servicios locales/);
 assert.match(router, /<WhatsAppWidget \/>/);
 assert.match(whatsapp, /themeConfig\.contact\.whatsappUrl/);
-assert.match(whatsapp, /window\.scrollY > 240/);
 assert.match(whatsapp, /aria-label="Consultar por WhatsApp"/);
-assert.match(styles, /floating-whatsapp-button\.is-visible/);
+assert.match(styles, /floating-whatsapp-button/);
+assert.match(whatsapp, /aria-label="Consultar por WhatsApp"/);
+assert.doesNotMatch(whatsapp, /useEffect|scrollY|floating-whatsapp-label/);
 assert.match(theme, /whatsappUrl: 'https:\/\/wa\.link\/zn3zij'/);
 assert.match(app, /mudanzas-mendoza-header-lg\.webp/);
 assert.match(destinations, /Mudanzas en Maipú, Mendoza \| Guía local/);
