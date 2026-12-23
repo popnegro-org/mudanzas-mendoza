@@ -46,11 +46,11 @@ export default function Header({ activePage, onNavigate }: HeaderProps) {
         logoAlt={`Inicio — ${themeConfig.brand.name}`}
         homeHref="/"
         navItems={[
-          { label: "Nosotros", href: sectionHref("nosotros") },
+          { label: "Empresa", href: sectionHref("nosotros") },
           { label: "Servicios", href: "/servicios", active: activePage === "servicios" },
-          { label: "Destinos", href: "/destinos", active: isDestinos },
-          { label: "Preguntas", href: sectionHref("faq") },
-          { label: "Blog", href: "/blog", active: isBlog },
+          { label: "Cobertura", href: "/destinos", active: isDestinos },
+          { label: "Preguntas frecuentes", href: sectionHref("faq") },
+          { label: "Consejos", href: "/blog", active: isBlog },
         ]}
         ctaLabel="Cotizar mi mudanza"
         ctaHref="/#quote-form-container"
