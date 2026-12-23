@@ -1,0 +1,26 @@
+# Dependencies & build
+node_modules/
+dist/
+.vercel
+
+# Environment
+.env*
+!.env.example
+
+# OS & editors
+.DS_Store
+Thumbs.db
+*.log
+*~
+*.swp
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# Generated / temporary
+coverage/
+*.tsbuildinfo
+
+# Legacy / accidental
+package-lock.json
+!static/package-lock.json

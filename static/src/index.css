@@ -1,0 +1,593 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #06434A;
+  --color-brand-dark: #05373D;
+  --color-accent: #07BE8A;
+  --color-surface: #FFFFFF;
+  --color-background: #FAF9F5;
+  --color-background-soft: #F3F7F5;
+  --color-ink: #12383A;
+  --color-ink-secondary: #5F6B73;
+  --color-ink-tertiary: #5F6B73;
+  --color-ink-subtle: #5F6B73;
+  --color-line: #E2E8F0;
+  --color-brand-green-50: #F3F7F5;
+  --color-brand-green-100: #EAF7F2;
+  --color-brand-green-200: #CFEFE3;
+  --color-brand-green-300: #9EDCC5;
+  --color-brand-green-400: #07BE8A;
+  --color-brand-green-500: #06434A;
+  --color-brand-green-600: #05373D;
+  --color-brand-green-700: #05373D;
+  --color-brand-green-800: #12383A;
+  --color-brand-green-900: #12383A;
+}
+
+/* Custom Scrollbar Styling for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC; /* Elegant Light base */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1; /* Elegant Light border/medium */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Base custom interactive states */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Simple fade-in transition for page entrance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@layer components {
+  .hero-container {
+    @apply flex relative overflow-hidden;
+  }
+
+  .hero-visual-container {
+    @apply flex justify-center lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:h-full lg:justify-end lg:items-center;
+  }
+
+  .hero-image {
+    @apply w-full object-cover;
+  }
+
+  .hero-svg-overlay {
+    @apply absolute inset-0 z-10 h-full w-full stroke-gray-900/10;
+  }
+
+  .hero-content-wrapper {
+    @apply flex items-center justify-center py-24 sm:py-32 lg:mx-0 lg:w-1/2;
+  }
+
+  .hero-content {
+    @apply px-6 lg:px-8 text-center lg:text-left max-w-2xl lg:max-w-md mx-auto lg:mx-0 space-y-6;
+  }
+
+  .hero-title {
+    /* Ajustado para coincidir con el h1 de la homepage */
+    @apply text-5xl sm:text-5xl lg:text-5xl font-serif font-bold text-slate-900 leading-tight tracking-tight;
+  }
+
+  .hero-subtitle {
+    /* Ajustado para coincidir con el p de la homepage y mejorar contraste */
+    @apply text-2xl sm:text-lg text-slate-600 leading-relaxed;
+  }
+
+  .hero-description {
+    /* Nueva clase para descripciones de hero que son text-base sm:text-lg */
+    @apply text-base sm:text-lg text-slate-600 leading-relaxed;
+  }
+
+  .hero-cta-container {
+    @apply mt-10;
+  }
+
+  .hero-cta-button {
+    /* Ajustado para coincidir con el botón CTA de la homepage */
+    @apply w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold px-8 py-4 rounded-2xl shadow-md hover:scale-[1.01] transition-all cursor-pointer text-base;
+  }
+
+  /* Nuevas clases para títulos y descripciones de sección generales */
+  .section-title {
+    @apply text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight;
+  }
+
+  .section-description {
+    @apply text-slate-700 text-sm leading-relaxed; /* Changed from text-slate-600 for WCAG AA contrast */
+  }
+
+  /* Nueva clase para títulos de hero en páginas secundarias (Blog, Destinos, Servicios) */
+  .page-hero-title {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-slate-900 leading-tight tracking-tight;
+  }
+
+  /* Nueva clase para títulos de artículos de blog en tarjetas */
+  .blog-card-title {
+    @apply text-lg font-bold text-slate-800 leading-snug group-hover:text-brand-green-600 transition-colors font-serif;
+  }
+
+  /* Nueva clase para el botón CTA en el post de blog */
+  .blog-cta-button {
+    @apply bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors cursor-pointer;
+  }
+
+  /* Nuevas clases para la tarjeta */
+  .card-container {
+    @apply max-w-sm rounded-lg overflow-hidden shadow-lg bg-white p-6;
+  }
+
+  .card-image {
+    @apply w-full h-48 object-cover mb-4;
+  }
+
+  .card-title {
+    @apply font-bold text-xl mb-2 text-gray-800;
+  }
+
+  .card-description {
+    @apply text-gray-700 text-base mb-4;
+  }
+
+  .card-button {
+    @apply bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold py-2 px-4 rounded;
+  }
+
+  /* Clases para el componente Header */
+  .nav-link-desktop {
+    @apply inline-flex min-h-11 items-center px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100/60 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-500/60;
+  }
+
+  .nav-link-desktop--active {
+    @apply text-brand-green-500 bg-brand-green-500/10;
+  }
+
+  .mega-menu-button {
+    @apply px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100/60 transition-all flex items-center gap-1 cursor-pointer;
+  }
+
+  .mega-menu-panel {
+    @apply absolute left-1/2 -translate-x-1/2 mt-2 w-[720px] bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 grid grid-cols-3 gap-6 z-50 transition-all duration-150;
+  }
+
+  .mega-menu-heading {
+    @apply text-xs font-bold text-brand-green-500 uppercase tracking-widest border-b border-slate-200 pb-2 mb-3;
+  }
+
+  .mega-menu-list {
+    @apply space-y-1.5;
+  }
+
+  .mega-menu-item-button {
+    @apply text-sm block w-full text-left py-1 hover:text-brand-green-500 transition-colors cursor-pointer;
+  }
+
+  .header-cta-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 bg-brand-green-500 hover:bg-brand-green-600 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-500/60;
+  }
+
+  .mobile-whatsapp-button {
+    @apply bg-brand-green-500 hover:bg-brand-green-600 text-white p-2 rounded-xl shadow-md cursor-pointer text-xs font-semibold flex items-center gap-1;
+  }
+
+  .nav-link-mobile {
+    @apply w-full min-h-12 text-left py-3 px-4 rounded-xl text-base font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-500/60;
+  }
+
+  .nav-link-mobile--active {
+    @apply text-brand-green-500 bg-brand-green-500/10;
+  }
+
+  .mobile-destination-button {
+    @apply text-left text-sm py-2 px-3 rounded-lg transition-colors cursor-pointer text-slate-500 hover:text-slate-900;
+  }
+
+  /* Clases para el componente Footer */
+  .footer-brand-logo-container {
+    @apply flex items-center gap-2 cursor-pointer;
+  }
+
+  .footer-brand-text {
+    @apply font-serif font-bold text-xl text-slate-800 tracking-tight flex items-center gap-1;
+  }
+
+  .footer-section-title {
+    @apply text-sm font-bold text-slate-800 uppercase tracking-wider;
+  }
+
+  .footer-text-sm-light {
+    @apply text-sm text-slate-700 leading-relaxed; /* Changed from text-slate-500 for WCAG AA contrast */
+  }
+
+  .footer-text-xs-light {
+    @apply text-xs text-slate-700; /* Changed from text-slate-500 for WCAG AA contrast */
+  }
+
+  .footer-contact-item {
+    @apply flex items-start gap-2.5;
+  }
+
+  .footer-icon-amber {
+    @apply w-5 h-5 text-brand-green-500 flex-shrink-0 mt-0.5;
+  }
+
+  .footer-icon-slate {
+    @apply w-5 h-5 text-slate-400 flex-shrink-0 mt-0.5;
+  }
+
+  .footer-icon-red {
+    @apply w-5 h-5 text-red-500/50 flex-shrink-0 mt-0.5;
+  }
+
+  .footer-link-hover {
+    @apply hover:text-brand-green-600 transition-colors;
+  }
+
+  .footer-nav-link {
+    @apply text-left block;
+  }
+
+  .footer-nav-link-text {
+    @apply text-sm text-slate-600;
+  }
+
+  .footer-destination-link {
+    @apply text-left truncate;
+  }
+
+  .footer-destination-link-text {
+    @apply text-xs text-slate-500;
+  }
+
+  .footer-bottom-container {
+    @apply bg-slate-100 border-t border-slate-200 py-8;
+  }
+
+  .footer-bottom-inner {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500;
+  }
+
+  .footer-copyright-text {
+    @apply text-center sm:text-left;
+  }
+
+  .footer-dev-note {
+    @apply mt-0.5 text-[10px] text-slate-400;
+  }
+
+  .footer-social-links-container {
+    @apply flex items-center gap-4;
+  }
+
+  .footer-social-link {
+    @apply p-2 rounded-lg hover:text-brand-green-600 hover:bg-slate-200/50 transition-all;
+  }
+
+  .footer-social-icon {
+    @apply w-5 h-5 text-brand-green-500;
+  }
+
+  /* Clases para el componente QuoteForm */
+  .quote-form-container {
+    @apply w-full max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden p-6 md:p-8;
+  }
+
+  .quote-progress-bar-track {
+    @apply absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-slate-100 z-0;
+  }
+
+  .quote-progress-bar-fill {
+    @apply h-full bg-brand-green-500 transition-all duration-300;
+  }
+
+  .quote-step-indicator-wrapper {
+    @apply relative z-10 flex flex-col items-center;
+  }
+
+  .quote-step-circle {
+    @apply w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-300;
+  }
+
+  .quote-step-label {
+    @apply text-xs mt-2 font-medium;
+  }
+
+  .quote-step-title {
+    @apply text-xl font-bold text-slate-800 tracking-tight;
+  }
+
+  .quote-step-description {
+    @apply text-sm text-slate-600 mt-1;
+  }
+
+  .quote-input-label {
+    @apply block text-sm font-semibold text-slate-600 mb-1;
+  }
+
+  .quote-input-wrapper {
+    @apply relative flex items-center;
+  }
+
+  .quote-input-icon {
+    @apply absolute left-3 text-slate-400;
+  }
+
+  .quote-input-field {
+    @apply w-full pl-11 pr-12 py-3 border rounded-xl text-slate-800 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:ring-2 focus:ring-brand-green-500/20 focus:border-brand-green-600 outline-none transition-all; /* No change needed, already brand-green */
+  }
+
+  .quote-input-field-select {
+    @apply w-full px-4 py-3 border rounded-xl text-slate-800 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:ring-2 focus:ring-brand-green-500/20 focus:border-brand-green-600 outline-none transition-all appearance-none; /* No change needed, already brand-green */
+  }
+
+  .quote-input-field-textarea {
+    @apply w-full px-4 py-3 border border-slate-200 rounded-xl text-slate-800 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:ring-2 focus:ring-brand-green-500/20 focus:border-brand-green-600 outline-none transition-all;
+  }
+
+  .quote-error-message {
+    @apply text-xs text-red-500 mt-1 font-medium;
+  }
+
+  .quote-geolocate-button {
+    @apply absolute right-3 p-1.5 rounded-lg text-slate-400 hover:text-brand-green-600 hover:bg-slate-100 transition-all;
+  }
+
+  .quote-nav-button-primary {
+    @apply flex items-center gap-2 bg-brand-green-500 hover:bg-brand-green-600 text-white font-semibold py-3 px-6 rounded-xl shadow-md active:scale-[0.98] transition-all cursor-pointer;
+  }
+
+  .quote-nav-button-secondary {
+    @apply flex items-center gap-1.5 text-slate-500 hover:text-slate-800 border border-slate-200 hover:bg-slate-50 font-semibold py-3 px-5 rounded-xl transition-all cursor-pointer;
+  }
+
+  .quote-submit-button {
+    @apply flex items-center justify-center gap-2 bg-brand-green-500 hover:bg-brand-green-600 text-white font-semibold py-3 px-6 rounded-xl shadow-md active:scale-[0.98] transition-all cursor-pointer disabled:opacity-75 min-w-[140px];
+  }
+
+  .quote-success-container {
+    @apply text-center py-6;
+  }
+
+  .quote-success-icon-wrapper {
+    @apply w-16 h-16 bg-green-500/10 border border-green-500/30 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600;
+  }
+
+  .quote-success-title {
+    @apply text-2xl font-bold text-slate-800 tracking-tight;
+  }
+
+  .quote-success-description {
+    @apply text-slate-600 max-w-md mx-auto mt-2;
+  }
+
+  .quote-summary-card {
+    @apply my-8 bg-slate-50 rounded-2xl p-6 border border-slate-200 max-w-md mx-auto text-left space-y-3;
+  }
+
+  .quote-summary-title {
+    @apply font-semibold text-brand-green-600 text-sm tracking-wide uppercase;
+  }
+
+  .quote-summary-item {
+    @apply flex items-start gap-2;
+  }
+
+  .quote-summary-label {
+    @apply font-semibold text-brand-green-600 min-w-[60px];
+  }
+
+  .quote-whatsapp-cta-container {
+    @apply space-y-4 max-w-md mx-auto;
+  }
+
+  .quote-whatsapp-button {
+    @apply w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba56] text-white font-bold py-4 px-6 rounded-2xl shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer text-lg;
+  }
+
+  .quote-whatsapp-note {
+    @apply text-xs text-slate-500;
+  }
+
+  /* Clases adicionales para App.tsx */
+  .homepage-secondary-cta-button {
+    @apply w-full sm:w-auto flex items-center justify-center gap-2 border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold px-8 py-4 rounded-2xl transition-all cursor-pointer text-base;
+  }
+
+  .google-rating-badge {
+    @apply flex items-center gap-0.5 bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl;
+  }
+
+  .benefit-card {
+    @apply p-8 rounded-2xl border border-slate-200/80 bg-white hover:bg-slate-50/50 hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-1 transition-all duration-300 space-y-4;
+  }
+
+  .benefit-icon-wrapper {
+    @apply w-12 h-12 bg-brand-green-500/10 border border-brand-green-500/20 rounded-xl flex items-center justify-center text-brand-green-500;
+  }
+
+  .benefit-card-title {
+    @apply text-lg font-bold text-slate-800;
+  }
+
+  .service-tab-button {
+    @apply flex items-center gap-3 px-5 py-4 rounded-xl text-left font-bold text-sm transition-all whitespace-nowrap lg:whitespace-normal cursor-pointer;
+  }
+
+  .service-tab-cta-button {
+    @apply inline-flex items-center gap-2 bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold py-3 px-6 rounded-xl shadow-md hover:scale-[0.98] transition-all cursor-pointer text-sm;
+  }
+
+  .service-benefit-item {
+    @apply flex items-start gap-2 text-xs text-slate-600;
+  }
+
+  .search-input-wrapper {
+    @apply relative;
+  }
+
+  .search-input-field {
+    @apply w-full bg-white border border-slate-200 rounded-2xl py-4 pl-6 pr-24 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-green-500 focus:ring-1 focus:ring-brand-green-500 transition-all text-sm shadow-md;
+  }
+
+  .search-clear-button {
+    @apply absolute right-4 top-1/2 -translate-y-1/2 text-slate-700 hover:text-slate-800 text-xs bg-slate-100 hover:bg-slate-200 py-1.5 px-3 rounded-lg border border-slate-200 transition-all cursor-pointer; /* Changed from text-slate-500 for WCAG AA contrast */
+  }
+
+  .destination-search-result-card {
+    @apply text-left text-sm py-2.5 px-3.5 rounded-xl bg-slate-50 text-slate-700 hover:text-brand-green-600 hover:bg-brand-green-500/10 border border-slate-100 font-medium transition-all flex items-center justify-between cursor-pointer;
+  }
+
+  .destination-region-card {
+    @apply bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-xl hover:shadow-slate-200/50 transition-all;
+  }
+
+  .destination-list-item-button {
+    @apply text-left text-sm py-2 px-3 rounded-lg text-slate-600 hover:text-brand-green-600 hover:bg-slate-50 font-medium transition-all flex items-center justify-between cursor-pointer;
+  }
+
+  .testimonial-card {
+    @apply bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg shadow-slate-100 relative;
+  }
+
+  .testimonial-nav-button {
+    @apply p-2 border border-slate-200 rounded-xl hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer;
+  }
+
+  .blog-view-all-button {
+    @apply inline-flex items-center gap-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-all cursor-pointer text-sm; /* No change needed, already text-slate-700 */
+  }
+
+  .blog-article-card {
+    @apply flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300;
+  }
+
+  .blog-read-article-button {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold text-brand-green-600 group-hover:text-brand-green-700 transition-colors cursor-pointer;
+  }
+
+  .faq-item-container {
+    @apply border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200 bg-slate-50; /* No change needed */
+  }
+
+  .faq-question-button {
+    @apply w-full text-left py-5 px-6 flex items-center justify-between font-bold text-slate-800 hover:bg-slate-100/50 transition-colors cursor-pointer focus:outline-none;
+  }
+
+  .faq-answer-content {
+    @apply p-6 text-sm sm:text-base text-slate-600 leading-relaxed;
+  }
+
+  .service-cro-banner {
+    @apply border rounded-2xl p-6 flex items-start gap-4;
+  }
+
+  .destination-card-wrapper {
+    @apply bg-white border border-slate-200 hover:border-brand-green-500/40 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between; /* No change needed */
+  }
+
+  .destination-card-cta-button {
+    @apply mt-4 w-full bg-slate-50 hover:bg-brand-green-500 text-slate-700 hover:text-white font-bold text-xs py-2.5 px-4 rounded-xl border border-slate-200 hover:border-brand-green-500 transition-all cursor-pointer flex items-center justify-center gap-1.5;
+  }
+
+  .destination-no-results-card {
+    @apply text-center py-16 bg-white border border-slate-200 rounded-3xl space-y-4 max-w-md mx-auto; /* No change needed */
+  }
+
+  .destination-no-results-button {
+    @apply bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold text-xs py-2 px-4 rounded-xl cursor-pointer;
+  }
+
+  .department-card {
+    @apply bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:border-slate-300 transition-colors;
+  }
+
+  .department-view-button {
+    @apply bg-brand-green-500 hover:bg-brand-green-600 text-white font-bold text-xs py-2 px-3.5 rounded-xl cursor-pointer flex items-center gap-1 shadow-md shrink-0 transition-transform hover:scale-[1.02];
+  }
+
+  .district-button {
+    @apply bg-slate-50 hover:bg-brand-green-500 text-slate-600 hover:text-white hover:border-brand-green-500 text-xs font-semibold py-1.5 px-3 rounded-lg border border-slate-200/80 transition-all cursor-pointer;
+  }
+
+  .local-advantage-item {
+    @apply flex items-start gap-2.5;
+  }
+
+  .floating-whatsapp-button {
+    @apply fixed z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#1FBD5B] hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/30;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .floating-whatsapp-button:hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-whatsapp-button { transition: none; }
+    .floating-whatsapp-button:hover { transform: none; }
+  }
+
+  /* Clases para el componente MarkdownRenderer */
+  .markdown-container {
+    /* Ajustado para un fondo claro, el original usaba text-slate-300 */
+    @apply space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed;
+  }
+
+  .markdown-hr {
+    /* Ajustado para un fondo claro, el original usaba border-white/10 */
+    @apply border-slate-200 my-6;
+  }
+
+  .markdown-h2 {
+    /* Ajustado para un fondo claro, el original usaba text-white */
+    @apply text-xl sm:text-2xl font-bold font-serif text-slate-900 mt-8 mb-4;
+  }
+
+  .markdown-h3 {
+    @apply text-lg sm:text-xl font-bold font-serif text-brand-green-500 mt-6 mb-3;
+  }
+
+  .markdown-list-item {
+    @apply list-none flex items-start gap-2 ml-4 my-1;
+  }
+
+  .markdown-list-bullet {
+    @apply text-brand-green-500 mt-1 flex-shrink-0;
+  }
+
+  .markdown-inline-bold {
+    /* Ajustado para un fondo claro, el original usaba text-white */
+    @apply text-slate-900 font-bold;
+  }
+
+  .markdown-paragraph {
+    @apply leading-relaxed;
+  }
+}
