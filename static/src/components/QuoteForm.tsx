@@ -8,7 +8,6 @@ import {
   ChevronRight,
   ChevronLeft,
   Check,
-  Locate,
   Loader2,
   MessageSquare,
   ChevronDown,
@@ -17,6 +16,7 @@ import {
 import * as React from "react";
 
 import { QuoteRequest } from "../types";
+import { themeConfig } from "../theme/theme.config";
 
 interface QuoteFormProps {
   initialService?: string;
@@ -135,7 +135,6 @@ export default function QuoteForm({
   );
 
   const [step, setStep] = React.useState(1);
-  const [isLocating, setIsLocating] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSuccess, setIsSuccess] = React.useState(false);
 
@@ -201,7 +200,11 @@ export default function QuoteForm({
       }
     } else if (name === "movingDate") {
       if (!value) {
-        setErrors((prev) => ({ ...prev, movingDate: "La fecha de mudanza es requerida." }));
+        setErrors((prev) => {
+          const updated = { ...prev };
+          delete updated.movingDate;
+          return updated;
+        });
       } else {
         const [year, month, day] = value.split('-').map(Number);
         const selectedDate = new Date(year, month - 1, day);
@@ -228,40 +231,8 @@ export default function QuoteForm({
     }
   };
 
-  // Geolocalizar Origen
-  const handleGeolocate = () => {
-    setIsLocating(true);
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        () => {
-          // Utilizar reverse geocoding o simularlo en el área metropolitana de Mendoza
-          setTimeout(() => {
-            setFormData((prev) => ({
-              ...prev,
-              origin: `Ubicación actual (Cerca de Ciudad de Mendoza, AR)`,
-            }));
-            setIsLocating(false);
-          }, 1200);
-        },
-        () => {
-          // Fallback elegante
-          setTimeout(() => {
-            setFormData((prev) => ({
-              ...prev,
-              origin: "Av. San Martín, Mendoza",
-            }));
-            setIsLocating(false);
-          }, 1000);
-        },
-      );
-    } else {
-      setIsLocating(false);
-      setErrors((prev) => ({
-        ...prev,
-        origin: "Geolocalización no soportada por el navegador.",
-      }));
-    }
-  };
+  // No se completa una dirección a partir de coordenadas sin reverse geocoding.
+  // El origen queda a cargo del usuario para evitar enviar ubicaciones inventadas.
 
   // Validar Pasos
   const validateStep = (currentStep: number): boolean => {
@@ -273,9 +244,7 @@ export default function QuoteForm({
       if (!formData.destination.trim())
         newErrors.destination = "La dirección de destino es requerida.";
     } else if (currentStep === 2) {
-      if (!formData.movingDate) {
-        newErrors.movingDate = "La fecha de mudanza es requerida.";
-      } else {
+      if (formData.movingDate) {
         const [year, month, day] = formData.movingDate.split('-').map(Number);
         const selectedDate = new Date(year, month - 1, day);
         const today = new Date();
@@ -284,8 +253,6 @@ export default function QuoteForm({
           newErrors.movingDate = "La fecha de mudanza no puede ser anterior a hoy.";
         }
       }
-      if (!formData.serviceType)
-        newErrors.serviceType = "Debe seleccionar un tipo de servicio.";
     } else if (currentStep === 3) {
       if (!formData.name.trim())
         newErrors.name = "Tu nombre completo es requerido.";
@@ -306,9 +273,7 @@ export default function QuoteForm({
         }
       }
 
-      if (!formData.email.trim()) {
-        newErrors.email = "El correo electrónico es requerido.";
-      } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      if (formData.email.trim() && !/\S+@\S+\.\S+/.test(formData.email)) {
         newErrors.email = "Correo electrónico inválido.";
       }
     }
@@ -334,24 +299,23 @@ export default function QuoteForm({
     e.preventDefault();
     if (validateStep(3)) {
       setIsSubmitting(true);
-      handleWhatsAppRedirect();
-      setIsSubmitting(false);
       setIsSuccess(true);
+      setIsSubmitting(false);
     }
   };
 
   // WhatsApp click handler con mensaje estructurado pre-relleno
   const handleWhatsAppRedirect = () => {
-    const phone = "5492615130910"; // Número de WhatsApp de Mudanzas Miranda
+    const phone = themeConfig.contact.phone.replace(/\D/g, "");
     const text = encodeURIComponent(
       `¡Hola Mudanzas Miranda! Quisiera cotizar una mudanza:\n\n` +
-        `📦 *Servicio:* ${formData.serviceType === "residencial" ? "Mudanza Residencial 🏠" : formData.serviceType === "oficina" ? "Mudanza de Oficina 🏢" : formData.serviceType === "combinada" ? "Mudanza Combinada 🚚" : formData.serviceType === "embalaje" ? "Embalaje Profesional 📦" : formData.serviceType === "guardamuebles" ? "Guardamuebles 🔑" : "Logística / Flete 🚛"}\n` +
+        `📦 *Servicio:* ${!formData.serviceType ? "A definir" : formData.serviceType === "residencial" ? "Mudanza Residencial 🏠" : formData.serviceType === "oficina" ? "Mudanza de Oficina 🏢" : formData.serviceType === "combinada" ? "Mudanza Combinada 🚚" : formData.serviceType === "embalaje" ? "Embalaje Profesional 📦" : formData.serviceType === "guardamuebles" ? "Guardamuebles 🔑" : "Logística / Flete 🚛"}\n` +
         `📍 *Origen:* ${formData.origin}\n` +
         `🏁 *Destino:* ${formData.destination}\n` +
-        `📅 *Fecha Estimada:* ${formData.movingDate}\n\n` +
+        `📅 *Fecha Estimada:* ${formData.movingDate || "A confirmar"}\n\n` +
         `👤 *Cliente:* ${formData.name}\n` +
         `📞 *Contacto:* ${formData.phone}\n` +
-        `✉️ *Email:* ${formData.email}\n` +
+        (formData.email.trim() ? `✉️ *Email:* ${formData.email}\n` : "") +
         `📝 *Notas:* ${formData.comments || "Ninguna"}\n\n` +
         `Solicitud generada desde mudanzasmendoza.com.ar`,
     );
@@ -434,20 +398,7 @@ export default function QuoteForm({
                     placeholder="Ej: Av. Colón 450, Ciudad de Mendoza"
                     icon={MapPin}
                     error={errors.origin}
-                  >
-                    <button
-                      type="button"
-                      onClick={handleGeolocate}
-                      className="quote-geolocate-button"
-                      aria-label="Usar mi ubicación actual"
-                    >
-                      {isLocating ? (
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                      ) : (
-                        <Locate className="w-5 h-5" />
-                      )}
-                    </button>
-                  </InputField>
+                  />
 
                   {/* Destino */}
                   <InputField
@@ -497,7 +448,7 @@ export default function QuoteForm({
                   <InputField
                     id="movingDate"
                     name="movingDate"
-                    label="Fecha Estimada"
+                    label="Fecha estimada (opcional)"
                     type="date"
                     value={formData.movingDate}
                     onChange={handleInputChange}
@@ -523,7 +474,7 @@ export default function QuoteForm({
                     iconClassName="left-auto right-3 top-1/2 -translate-y-1/2 pointer-events-none" // Position ChevronDown
                   >
                     <option value="" className="bg-white text-slate-800">
-                      Selecciona una opción...
+                      No estoy seguro / A definir
                     </option>
                     <option
                       value="residencial"
@@ -631,7 +582,7 @@ export default function QuoteForm({
                     <InputField
                       id="email"
                       name="email"
-                      label="Correo Electrónico"
+                      label="Correo electrónico (opcional)"
                       type="email"
                       value={formData.email}
                       onChange={handleInputChange}
@@ -709,9 +660,9 @@ export default function QuoteForm({
               </span>
               , se prepararon tus datos para enviarlos por WhatsApp para el{" "}
               <span className="font-semibold text-brand-green-600">
-                {formData.movingDate}
+                {formData.movingDate || "fecha a confirmar"}
               </span>
-              . Un asesor técnico está evaluando las direcciones.
+              . Revisá el resumen y enviá la consulta por WhatsApp.
             </p>
 
             <div className="quote-summary-card">
@@ -734,7 +685,7 @@ export default function QuoteForm({
                     Servicio:
                   </span>{" "}
                   {/* Updated to brand-green */}
-                  <span className="capitalize">{formData.serviceType}</span>
+                  <span className="capitalize">{formData.serviceType || "A definir"}</span>
                 </p>
               </div>
             </div>
