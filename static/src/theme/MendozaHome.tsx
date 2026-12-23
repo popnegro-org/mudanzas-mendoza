@@ -1,4 +1,4 @@
-import { ArrowRight, Award, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Award, ChevronDown, ShieldCheck, Truck } from 'lucide-react';
 import QuoteForm from '../components/QuoteForm';
 import { ServiceCard, ServiceGrid, ServiceCTA } from './services';
 import type { ServiceItem } from './services.types';
@@ -37,7 +37,7 @@ export function MendozaHome({
     <div className="bg-white text-slate-800">
       <Hero
         eyebrow={<><Truck className="h-4 w-4 text-brand" aria-hidden="true" /> Informate antes de mudarte</>}
-        title="Mudanzas en Mendoza: servicios, destinos y todo lo que necesitás saber"
+        title="Mudanzas en Mendoza, con una planificación más sencilla"
         description="Conocé los servicios disponibles, los destinos y qué tener en cuenta antes de pedir un presupuesto."
         primaryAction={
           <a id="cta-hero-quote" href="#quote-form-container" className="hero-cta-button">
@@ -146,10 +146,13 @@ export function MendozaHome({
               ['¿Puedo planificar antes de pedir presupuesto?', 'Sí. MudanzaPro permite ordenar la información del traslado antes de contactar a la empresa.'],
               ['¿Cómo solicito un presupuesto?', 'Podés completar el formulario para preparar una solicitud estructurada.'],
             ].map(([question, answer]) => (
-              <article key={question} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <h3 className="font-bold text-slate-900">{question}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{answer}</p>
-              </article>
+              <details key={question} className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+                  <span>{question}</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 pr-8 text-sm leading-6 text-slate-600">{answer}</p>
+              </details>
             ))}
           </div>
         </div>
