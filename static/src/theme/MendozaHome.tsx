@@ -40,8 +40,8 @@ export function MendozaHome({
         title="Mudanzas en Mendoza: servicios, destinos y todo lo que necesitás saber"
         description="Conocé los servicios disponibles, los destinos y qué tener en cuenta antes de pedir un presupuesto."
         primaryAction={
-          <a id="cta-hero-quote" href={themeConfig.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hero-cta-button">
-            Pedir presupuesto <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <a id="cta-hero-quote" href="#quote-form-container" className="hero-cta-button">
+            Cotizar mi mudanza <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </a>
         }
         secondaryAction={
