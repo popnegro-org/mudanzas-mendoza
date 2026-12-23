@@ -24,6 +24,7 @@ const SERVICE_LINKS = [
   { label: "Mudanzas 24 horas", href: "/servicios/mudanzas-24-horas.html" },
   { label: "Mudanzas residenciales", href: "/servicios/mudanzas-residenciales.html" },
   { label: "Blog de mudanzas y consejos", href: "/blog" },
+  { label: "Guía de mudanzas en Mendoza", href: "/mudanzas-en-mendoza.html" },
 ];
 
 export default function Footer({ destinations: suppliedDestinations = destinations, onNavigate }: FooterProps) {
@@ -70,7 +71,6 @@ export default function Footer({ destinations: suppliedDestinations = destinatio
               <a href={relationship.parentUrl} rel="noopener noreferrer" className="font-bold text-ink transition-colors hover:text-brand">
                 {relationship.parentName}
               </a>
-              {relationship.googleRating && <p className="mt-1 text-xs font-semibold text-ink-secondary">{relationship.googleRating.label}</p>}
             </div>
           )}
           <p className="text-sm">

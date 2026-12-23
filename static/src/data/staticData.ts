@@ -350,9 +350,9 @@ export const faqs: FAQItem[] = [
   {
     id: "6",
     question:
-      "¿Cuál es la relación de Mudanzas Mudanzas Mendoza con Mudanzas Miranda?",
+      "¿Qué relación existe entre Mudanzas en Mendoza y Mudanzas Miranda?",
     answer:
-      "Mudanzas Mudanzas Mendoza es la división digital premium y producto oficial de Mudanzas Miranda (mudanzasmendoza.com.ar). Esta alianza estratégica te garantiza el respaldo de más de 50 años de impecable trayectoria en la región de Cuyo, una flota masiva de camiones de gran porte habilitados, pólizas certificadas de Sancor Seguros, y la innovación de un cotizador automatizado y planificador de mudanzas inteligente asistido por IA.",
+      "Mudanzas en Mendoza es un sitio informativo: reúne guías, información sobre servicios y cobertura local para ayudar a planificar un traslado. Mudanzas Miranda es el proveedor comercial relacionado; las consultas sobre disponibilidad y contratación se realizan directamente con esa empresa.",
   },
 ];
 

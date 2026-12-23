@@ -110,6 +110,21 @@ export function MendozaHome({
         </div>
       </section>
 
+      <section aria-labelledby="local-guides-title" className="border-b border-slate-200 bg-white py-12 lg:py-16">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <article className="rounded-2xl border border-line bg-background-soft p-6">
+            <h2 id="local-guides-title" className="text-xl font-bold text-ink">Guía de mudanzas en Mendoza</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-secondary">Factores que influyen en el precio, tiempos estimados, servicios y consejos para organizar el traslado.</p>
+            <a href="/mudanzas-en-mendoza.html" className="mt-4 inline-flex min-h-10 items-center font-semibold text-brand underline underline-offset-4">Consultar la guía completa <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
+          </article>
+          <article className="rounded-2xl border border-line bg-background-soft p-6">
+            <h2 className="text-xl font-bold text-ink">Mudanzas en Maipú</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-secondary">Información local sobre mudanzas y fletes en Maipú, dentro del Gran Mendoza.</p>
+            <a href="/mudanzas-mendoza/mudanzas-maipu.html" className="mt-4 inline-flex min-h-10 items-center font-semibold text-brand underline underline-offset-4">Ver información de Maipú <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a>
+          </article>
+        </div>
+      </section>
+
       <section className="border-b border-slate-200 bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ServiceCTA

@@ -1,5 +1,5 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "installCommand": "cd static && npm install --no-audit --no-fund",
   "buildCommand": "cd static && npm run build",
   "outputDirectory": "static/dist",
@@ -26,11 +26,6 @@
     },
     {
       "source": "/mendoza-mudanzas.html",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/mudanzas-en-mendoza.html",
       "destination": "/",
       "statusCode": 301
     },

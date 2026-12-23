@@ -5,7 +5,7 @@ export interface ThemeConfig {
   brandExpression: { primary: string; primaryDark: string; accent: string };
   ecosystem: { informationalUrl?: string; planningUrl?: string; providerUrl?: string };
   contact: { phone: string; phoneHref: string; whatsappUrl: string; address: string; postalCode: string; latitude: number; longitude: number; openingHours: { days: string[]; opens: string; closes: string }[]; insurance: string; certifications: string[]; socialProfiles: string[] };
-  brandRelationship?: { type: 'project' | 'platform'; label: string; parentName: string; parentUrl: string; googleRating?: { value: number; label: string } };
+  brandRelationship?: { type: 'project' | 'platform'; label: string; parentName: string; parentUrl: string };
 };
 
 export const themeConfig: ThemeConfig = {
@@ -15,5 +15,5 @@ export const themeConfig: ThemeConfig = {
   brandExpression: { primary: '#06434A', primaryDark: '#05373D', accent: '#07BE8A' },
   ecosystem: { informationalUrl: 'https://mudanzasmendoza.com.ar', planningUrl: 'https://mudanzapro.com.ar', providerUrl: 'https://mudanzasmiranda.com.ar' },
   contact: { phone: '+54 9 261 513-0910', phoneHref: 'tel:+5492615130910', whatsappUrl: 'https://wa.link/zn3zij', address: 'Armada Argentina 584', postalCode: '5500', latitude: -32.890183, longitude: -68.84405, openingHours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '20:00' }, { days: ['Saturday'], opens: '09:00', closes: '14:00' }], insurance: 'Seguro de carga integral', certifications: [], socialProfiles: ['https://www.facebook.com/mudanzasmiranda4', 'https://www.instagram.com/mudanzasmiranda/'] },
-  brandRelationship: { type: 'project', label: 'Un proyecto de', parentName: 'Mudanzas Miranda', parentUrl: 'https://mudanzasmiranda.com.ar', googleRating: { value: 4.9, label: '4.9 estrellas en Google' } },
+  brandRelationship: { type: 'project', label: 'Un proyecto de', parentName: 'Mudanzas Miranda', parentUrl: 'https://mudanzasmiranda.com.ar' },
 };

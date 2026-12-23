@@ -138,9 +138,9 @@ export default function App() {
     ? blogArticles.find((a) => a.slug === activePage.replace("blog/", ""))
     : undefined;
 
-  let pageTitle = "Mudanzas en Mendoza - Profesionales y Seguras";
+  let pageTitle = "Mudanzas en Mendoza | Guía, precios y servicios locales";
   let pageDescription =
-    "Servicio profesional de mudanzas en Mendoza. Traslados residenciales y de oficinas. Cotizá online.";
+    "Información para planificar mudanzas en Mendoza: precios, tiempos, servicios, fletes y cobertura por departamentos.";
   let pageCanonical = "https://mudanzasmendoza.com.ar";
 
   if (currentDestination) {

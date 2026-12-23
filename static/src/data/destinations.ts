@@ -7,14 +7,14 @@ const mainDestinations: Destination[] = [
     name: "Ciudad de Mendoza",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Ciudad de Mendoza | Profesionales y Seguras | Mudanzas Miranda",
+      "Mudanzas en Ciudad de Mendoza | Guía local",
     description:
       "Servicio de mudanzas y fletes en Ciudad de Mendoza. Traslados seguros para hogares y oficinas. Personal especializado y camiones equipados. ¡Pedí tu presupuesto hoy!",
     heroHeadline: "Mudanzas en Ciudad de Mendoza",
     heroSubheadline:
       "Servicio local, rápido y seguro para hogares, departamentos y oficinas en la capital mendocina.",
     leadText:
-      "En Mudanzas Miranda, ofrecemos un servicio de mudanzas profesional y confiable en la Ciudad de Mendoza. Con más de 20 años de experiencia, garantizamos el traslado seguro de tus pertenencias, ya sea para una mudanza residencial o corporativa.",
+      "Esta guía reúne información para planificar una mudanza residencial o corporativa en la Ciudad de Mendoza y comparar las tareas necesarias para el traslado.",
     detailText:
       "Nuestro equipo está capacitado para manejar todo tipo de objetos, desde muebles robustos hasta artículos frágiles. Contamos con una flota de camiones equipados y ofrecemos servicios adicionales como embalaje profesional para asegurar que todo llegue a tu nuevo destino en perfectas condiciones. Si buscás una empresa de mudanzas eficiente y económica en Ciudad de Mendoza, estás en el lugar correcto.",
     isDistrict: false,
@@ -24,9 +24,9 @@ const mainDestinations: Destination[] = [
     name: "Godoy Cruz",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Godoy Cruz | Rápidas, Seguras y Económicas | Mudanzas Miranda",
+      "Mudanzas en Godoy Cruz, Mendoza | Guía local",
     description:
-      "¿Te mudás en Godoy Cruz? En Mudanzas Miranda realizamos fletes y traslados residenciales y de oficinas con el mayor cuidado. ¡Cotizá online gratis en minutos!",
+      "¿Te mudás en Godoy Cruz? Conocé qué tener en cuenta para organizar fletes y mudanzas residenciales o de oficinas en la zona.",
     heroHeadline: "Mudanzas en Godoy Cruz",
     heroSubheadline:
       "Traslados residenciales y comerciales eficientes en todas las zonas de Godoy Cruz.",
@@ -41,7 +41,7 @@ const mainDestinations: Destination[] = [
     name: "Guaymallén",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Guaymallén | Fletes y Traslados de Confianza | Mudanzas Miranda",
+      "Mudanzas en Guaymallén, Mendoza | Guía local",
     description:
       "Servicio experto de mudanzas en Guaymallén. Mudanzas de casas, departamentos y locales comerciales. Personal de confianza y flota moderna. ¡Cotizá ahora!",
     heroHeadline: "Mudanzas en Guaymallén",
@@ -58,7 +58,7 @@ const mainDestinations: Destination[] = [
     name: "Las Heras",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Las Heras | Camiones Equipados y Seguros | Mudanzas Miranda",
+      "Mudanzas en Las Heras, Mendoza | Guía local",
     description:
       "Servicio confiable de mudanzas en Las Heras. Traslados residenciales y comerciales. Personal calificado para carga y descarga segura. ¡Pedí presupuesto!",
     heroHeadline: "Mudanzas en Las Heras",
@@ -75,7 +75,7 @@ const mainDestinations: Destination[] = [
     name: "Luján de Cuyo",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Luján de Cuyo | Especialistas en Traslados | Mudanzas Miranda",
+      "Mudanzas en Luján de Cuyo, Mendoza | Guía local",
     description:
       "Mudanzas residenciales y comerciales en Luján de Cuyo. Cobertura en Chacras de Coria, Vistalba y zonas aledañas. Máxima protección para tus bienes. ¡Cotizá ya!",
     heroHeadline: "Mudanzas en Luján de Cuyo",
@@ -92,16 +92,16 @@ const mainDestinations: Destination[] = [
     name: "Maipú",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Maipú | Servicio Profesional y Seguro | Mudanzas Miranda",
+      "Mudanzas en Maipú, Mendoza | Guía local",
     description:
-      "Traslados y mudanzas eficientes en Maipú, Mendoza. Personal con amplia experiencia, camiones equipados y seguro de carga. ¡Consultá tu presupuesto gratis!",
+      "Información para planificar mudanzas y fletes en Maipú: accesos, volumen, carga, descarga y datos para preparar un presupuesto.",
     heroHeadline: "Mudanzas en Maipú",
     heroSubheadline:
-      "Trasladamos tus sueños en Maipú con el cuidado y la profesionalidad que te merecés.",
+      "Guía local para conocer qué considerar al organizar una mudanza o un flete en Maipú, Mendoza.",
     leadText:
-      "Ofrecemos un servicio de excelencia para mudanzas en Maipú, cubriendo zonas urbanas, bodegas e industrias locales. Nos adaptamos a los requerimientos específicos de cada cliente.",
+      "Esta guía local reúne aspectos para organizar traslados en Maipú, tanto en zonas urbanas como en áreas residenciales, bodegas e industrias.",
     detailText:
-      "Nuestra flota propia cuenta con habilitaciones correspondientes y un mantenimiento riguroso para evitar cualquier demora. Brindamos soporte logístico completo y un servicio de embalaje opcional que te ahorrará tiempo y esfuerzo.",
+      "Antes de solicitar un presupuesto, conviene describir el volumen de los objetos, los puntos de origen y destino, los accesos, las distancias y si necesitás embalaje o ayuda con la carga y descarga.",
     isDistrict: false,
   },
   {
@@ -109,14 +109,14 @@ const mainDestinations: Destination[] = [
     name: "Lavalle",
     region: "Gran Mendoza",
     title:
-      "Mudanzas en Lavalle Mendoza | Fletes y Traslados de Confianza | Mudanzas Miranda",
+      "Mudanzas en Lavalle, Mendoza | Guía local",
     description:
       "Servicio de fletes y mudanzas en Lavalle, Mendoza. Personal calificado, camiones propios y seguro de carga completo. ¡Pedí tu presupuesto hoy!",
-    heroHeadline: "Mudanzas en Lavalle, Mendoza",
+    heroHeadline: "Mudanzas en Lavalle",
     heroSubheadline:
       "Traslados seguros y económicos en Villa Tulumaya, Costa de Araujo y todo el departamento de Lavalle.",
     leadText:
-      "En Mudanzas Miranda, realizamos mudanzas y fletes profesionales en el departamento de Lavalle, Mendoza. Con más de 20 años de experiencia, brindamos un servicio puntual, seguro y de plena confianza.",
+      "Esta guía resume aspectos para planificar mudanzas y fletes en Lavalle, Mendoza, y preparar la información necesaria para comparar presupuestos.",
     detailText:
       "Cubrimos todas las localidades de Lavalle, incluyendo Villa Tulumaya, Costa de Araujo, Gustavo André y Jocolí. Contamos con vehículos habilitados y equipados para todo tipo de terrenos, garantizando la máxima protección para tus muebles.",
     isDistrict: false,
@@ -126,7 +126,7 @@ const mainDestinations: Destination[] = [
     name: "San Martín",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en San Martín Mendoza | Fletes y Traslados | Mudanzas Miranda",
+      "Mudanzas en San Martín, Mendoza | Guía local",
     description:
       "Servicio de mudanzas locales y de larga distancia en San Martín, Mendoza. Máxima seguridad para tu hogar o comercio. Cobertura en toda la Zona Este. ¡Cotizá!",
     heroHeadline: "Mudanzas en San Martín",
@@ -143,7 +143,7 @@ const mainDestinations: Destination[] = [
     name: "Rivadavia",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en Rivadavia Mendoza | Traslados de Confianza | Mudanzas Miranda",
+      "Mudanzas en Rivadavia, Mendoza | Guía local",
     description:
       "Mudanzas residenciales y comerciales seguras en Rivadavia, Mendoza. Camiones propios, fletes y seguro de carga completo. Solicita tu presupuesto gratis.",
     heroHeadline: "Mudanzas en Rivadavia",
@@ -160,7 +160,7 @@ const mainDestinations: Destination[] = [
     name: "Junín",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en Junín Mendoza | Fletes Seguros y Rápidos | Mudanzas Miranda",
+      "Mudanzas en Junín, Mendoza | Guía local",
     description:
       "Servicio de mudanzas y fletes en Junín, Mendoza. Cuidado excepcional de tus muebles. Personal especializado y presupuestos a medida. ¡Escribinos por WhatsApp!",
     heroHeadline: "Mudanzas en Junín",
@@ -177,7 +177,7 @@ const mainDestinations: Destination[] = [
     name: "Tunuyán",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en Tunuyán | Traslados Seguros en Valle de Uco | Mudanzas Miranda",
+      "Mudanzas en Tunuyán, Mendoza | Guía local",
     description:
       "Mudanzas residenciales, corporativas y fletes en Tunuyán, Mendoza. Personal capacitado y flota habilitada. Cobertura en todo el Valle de Uco. ¡Cotizá ya!",
     heroHeadline: "Mudanzas en Tunuyán",
@@ -194,7 +194,7 @@ const mainDestinations: Destination[] = [
     name: "Tupungato",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en Tupungato | Servicio Confiable y Seguro | Mudanzas Miranda",
+      "Mudanzas en Tupungato, Mendoza | Guía local",
     description:
       "Servicio profesional de mudanzas en Tupungato, Mendoza. Traslado de muebles, vajilla y objetos delicados. Personal con seguro y camiones propios. ¡Pedí presupuesto!",
     heroHeadline: "Mudanzas en Tupungato",
@@ -211,9 +211,9 @@ const mainDestinations: Destination[] = [
     name: "San Carlos",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en San Carlos Mendoza | Fletes y Embalajes | Mudanzas Miranda",
+      "Mudanzas en San Carlos, Mendoza | Guía local",
     description:
-      "¿Buscás fletes o mudanzas en San Carlos? Mudanzas Miranda ofrece la solución perfecta. Camiones habilitados, seguro de carga y personal experto. ¡Escribinos!",
+      "¿Buscás fletes o mudanzas en San Carlos? Revisá el volumen, la distancia y las condiciones de acceso para preparar una consulta completa.",
     heroHeadline: "Mudanzas en San Carlos",
     heroSubheadline:
       "Servicio experto y cercano para tu próxima mudanza familiar o comercial en San Carlos.",
@@ -228,7 +228,7 @@ const mainDestinations: Destination[] = [
     name: "San Rafael",
     region: "Sur de Mendoza",
     title:
-      "Mudanzas en San Rafael | Locales y Larga Distancia | Mudanzas Miranda",
+      "Mudanzas en San Rafael, Mendoza | Guía local",
     description:
       "Servicio líder de mudanzas en San Rafael, Mendoza. Conectamos el sur mendocino con todo el país. Camiones grandes, seguro total y embalaje. ¡Cotizá online!",
     heroHeadline: "Mudanzas en San Rafael",
@@ -245,7 +245,7 @@ const mainDestinations: Destination[] = [
     name: "General Alvear",
     region: "Sur de Mendoza",
     title:
-      "Mudanzas en General Alvear | Fletes y Mudanzas Seguras | Mudanzas Miranda",
+      "Mudanzas en General Alvear, Mendoza | Guía local",
     description:
       "Mudanzas profesionales en General Alvear, Mendoza. Embalajes a medida, fletes rápidos y personal confiable. Solicitá tu cotización sin compromiso.",
     heroHeadline: "Mudanzas en General Alvear",
@@ -262,7 +262,7 @@ const mainDestinations: Destination[] = [
     name: "Malargüe",
     region: "Sur de Mendoza",
     title:
-      "Mudanzas en Malargüe | Servicio Especializado y Seguro | Mudanzas Miranda",
+      "Mudanzas en Malargüe, Mendoza | Guía local",
     description:
       "Servicio de mudanzas y fletes en Malargüe. Camiones preparados para caminos difíciles y clima extremo. Seguro de carga y personal calificado. ¡Cotizá hoy!",
     heroHeadline: "Mudanzas en Malargüe",
@@ -279,10 +279,10 @@ const mainDestinations: Destination[] = [
     name: "La Paz",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en La Paz Mendoza | Profesionales y Seguras | Mudanzas Miranda",
+      "Mudanzas en La Paz, Mendoza | Guía local",
     description:
       "Servicios de mudanzas y fletes en La Paz, Mendoza. Traslados familiares y comerciales rápidos y coordinados. ¡Solicitá tu presupuesto por WhatsApp!",
-    heroHeadline: "Mudanzas en La Paz, Mendoza",
+    heroHeadline: "Mudanzas en La Paz",
     heroSubheadline:
       "Llegamos al portal del Este mendocino con servicios de mudanzas eficientes e integrales.",
     leadText:
@@ -295,10 +295,11 @@ const mainDestinations: Destination[] = [
     slug: "mudanzas-santa-rosa",
     name: "Santa Rosa",
     region: "Zona Este y Valle de Uco",
-    title: "Mudanzas en Santa Rosa Mendoza | Fletes y Mudanzas Miranda",
+    title:
+      "Mudanzas en Santa Rosa, Mendoza | Guía local",
     description:
       "Mudanzas residenciales y comerciales en Santa Rosa, Mendoza. Presupuestos económicos, personal de carga y camiones acondicionados. ¡Cotizá ya!",
-    heroHeadline: "Mudanzas en Santa Rosa, Mendoza",
+    heroHeadline: "Mudanzas en Santa Rosa",
     heroSubheadline:
       "Mudate sin estrés en Santa Rosa con el respaldo de una empresa con más de 20 años de experiencia.",
     leadText:
@@ -312,10 +313,10 @@ const mainDestinations: Destination[] = [
     name: "Valle de Uco",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en el Valle de Uco | Fletes, Embalajes y Guardamuebles | Mudanzas Miranda",
+      "Mudanzas en Valle de Uco, Mendoza | Guía local",
     description:
       "Servicio integral de mudanzas en el Valle de Uco (Tunuyán, Tupungato, San Carlos). Traslados residenciales, comerciales e industriales. ¡Pedí tu presupuesto hoy!",
-    heroHeadline: "Mudanzas en el Valle de Uco",
+    heroHeadline: "Mudanzas en Valle de Uco",
     heroSubheadline:
       "Conectando Tunuyán, Tupungato y San Carlos con la máxima seguridad y cuidado.",
     leadText:
@@ -329,10 +330,10 @@ const mainDestinations: Destination[] = [
     name: "Zona Este",
     region: "Zona Este y Valle de Uco",
     title:
-      "Mudanzas en Zona Este Mendoza | San Martín, Rivadavia, Junín | Mudanzas Miranda",
+      "Mudanzas en Zona Este, Mendoza | Guía local",
     description:
       "Servicio profesional de mudanzas en toda la Zona Este de Mendoza. Camiones propios equipados, personal idóneo y seguro total. ¡Pedí tu cotización!",
-    heroHeadline: "Mudanzas en la Zona Este de Mendoza",
+    heroHeadline: "Mudanzas en Zona Este",
     heroSubheadline:
       "Servicio ágil de traslados en San Martín, Rivadavia, Junín, Santa Rosa y La Paz.",
     leadText:
@@ -611,11 +612,11 @@ districtsConfig.forEach(({ department, region, districts }) => {
       slug,
       name,
       region,
-      title: `Mudanzas en ${district} | Fletes y Traslados de Confianza | Mudanzas Miranda`,
+      title: `Mudanzas en ${district}, ${department} | Guía local`,
       description: `Servicio de mudanzas y fletes en ${district}, ${department}. Traslados residenciales y comerciales con camiones equipados y personal calificado. ¡Pedí tu presupuesto hoy!`,
       heroHeadline: `Mudanzas en ${district}`,
       heroSubheadline: `Servicio local rápido, seguro y económico en el distrito de ${district}, ${department}.`,
-      leadText: `En Mudanzas Miranda, ofrecemos un servicio de mudanzas profesional y de alta confianza en ${district}, ${department}. Con más de 20 años de experiencia en la provincia de Mendoza, aseguramos el cuidado total de tu mobiliario y una transición sin estrés.`,
+      leadText: `Esta página reúne información local para planificar una mudanza en ${district}, ${department}, y considerar volumen, accesos, carga y descarga antes de solicitar presupuesto.`,
       detailText: `Contamos con vehículos propios acondicionados (furgones cerrados, mantas protectoras, rampas y sogas de amarre con crique) y un equipo de operarios capacitados para mudanzas residenciales, corporativas y fletes rápidos en la zona de ${district}. Ofrecemos cobertura de seguro de carga y cotizaciones con precio cerrado por WhatsApp.`,
       isDistrict: true,
       parentDepartment: department,

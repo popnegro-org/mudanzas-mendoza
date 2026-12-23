@@ -127,10 +127,10 @@ function getDefaultServiceFAQs(
   return [
     {
       q: `¿Ofrecen servicio de ${serviceTitle} en Mendoza?`,
-      a: `Sí, en Mudanzas Miranda ofrecemos un servicio profesional de ${serviceTitle} adaptado a tus necesidades con fletes equipados y operarios expertos.`,
+      a: `Esta sección explica qué tener en cuenta al comparar opciones de ${serviceTitle} en Mendoza y preparar una consulta.`,
     },
     {
-      q: `¿Cómo cotizar el servicio de ${serviceTitle}?`,
+      q: `¿Qué información conviene preparar para consultar por ${serviceTitle}?`,
       a: "Podés cotizar de manera gratuita y en segundos mediante nuestro cotizador interactivo o enviándonos un mensaje directo de WhatsApp.",
     },
   ];
@@ -198,7 +198,7 @@ export default function SEO({
     updateMetaTag("og:site_name", themeConfig.brand.name, true);
 
     // Determine the image URL for social previews (OpenGraph & Twitter)
-    let imageUrl = `${themeConfig.site.baseUrl}/img/mudanzas-miranda-1200.jpg`;
+    let imageUrl = `${themeConfig.site.baseUrl}/img/mudanzas-mendoza-header-lg.webp`;
     if (serviceData?.image) {
       imageUrl = serviceData.image.startsWith("http")
         ? serviceData.image
@@ -221,50 +221,18 @@ export default function SEO({
     if (blogArticleData?.keywords && blogArticleData.keywords.length > 0) {
       updateMetaTag("keywords", blogArticleData.keywords.join(", "));
     } else {
-      updateMetaTag("keywords", "mudanzas mendoza, fletes mendoza, fletes mendoza precios, fletes economicos mendoza, mudanzas baratas mendoza, mudanzas locales mendoza, mudanzas miranda, fletes y mudanzas");
+      updateMetaTag("keywords", "mudanzas en Mendoza, mudanzas Mendoza, fletes Mendoza, precio de mudanza Mendoza, mudanzas Maipú, fletes Maipú, mudanzas locales Mendoza");
     }
 
     // 7. Update JSON-LD Schemas
-    const movingCompanySchema = {
+    const websiteSchema = {
       "@context": "https://schema.org",
-      "@type": "MovingCompany",
-      "@id": `${themeConfig.site.baseUrl}/#company`,
-      name: themeConfig.brandRelationship?.parentName || themeConfig.brand.name,
+      "@type": "WebSite",
+      "@id": `${themeConfig.site.baseUrl}/#website`,
+      name: themeConfig.brand.name,
       url: themeConfig.site.baseUrl,
-      logo: `${themeConfig.site.baseUrl}/img/logo-light.svg`,
-      image: `${themeConfig.site.baseUrl}/img/mudanzas-miranda-1200.jpg`,
-      description:
-        "Servicio profesional de mudanzas en Mendoza. Traslados residenciales y de oficinas con más de 20 años de experiencia.",
-      telephone: themeConfig.contact.phoneHref.replace("tel:", ""),
-      priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: themeConfig.contact.address,
-        addressLocality: "Mendoza",
-        addressRegion: "Mendoza",
-        postalCode: themeConfig.contact.postalCode,
-        addressCountry: "AR",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: themeConfig.contact.latitude,
-        longitude: themeConfig.contact.longitude,
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: themeConfig.contact.openingHours[0].days,
-          opens: themeConfig.contact.openingHours[0].opens,
-          closes: themeConfig.contact.openingHours[0].closes,
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: themeConfig.contact.openingHours[1].days,
-          opens: themeConfig.contact.openingHours[1].opens,
-          closes: themeConfig.contact.openingHours[1].closes,
-        },
-      ],
-      sameAs: themeConfig.contact.socialProfiles,
+      description: themeConfig.brand.tagline,
+      inLanguage: themeConfig.site.locale,
     };
 
     const schemaId = "seo-structured-data";
@@ -277,69 +245,9 @@ export default function SEO({
     schemaScript = document.createElement("script");
     schemaScript.id = schemaId;
     schemaScript.type = "application/ld+json";
-    const schemaData: any[] = [movingCompanySchema];
+    const schemaData: any[] = [websiteSchema];
 
     if (isLocalPage && destinationData) {
-      // Localized Moving Company Branch Schema for Local SEO
-      const localMovingCompanySchema = {
-        "@context": "https://schema.org",
-        "@type": "MovingCompany",
-        "@id": `${themeConfig.site.baseUrl}/mudanzas-mendoza/${destinationData.slug}.html#local-company`,
-        name: `Mudanzas Miranda - ${destinationData.name}`,
-        url: `${themeConfig.site.baseUrl}/mudanzas-mendoza/${destinationData.slug}.html`,
-        logo: "https://mudanzasmendoza.com.ar/img/logo-light.svg",
-        image: "https://mudanzasmendoza.com.ar/img/mudanzas-miranda-1200.jpg",
-        description: `Servicio especializado de fletes y mudanzas en ${destinationData.name}, Mendoza. Traslados de casas, oficinas, departamentos y fletes económicos.`,
-        telephone: "+5492615130910",
-        priceRange: "$$",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: destinationData.name,
-          addressRegion: "Mendoza",
-          addressCountry: "AR",
-        },
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: destinationData.name,
-          containedInPlace: {
-            "@type": "AdministrativeArea",
-            name: "Mendoza",
-          },
-        },
-        parentOrganization: {
-          "@type": "MovingCompany",
-          name: themeConfig.brandRelationship?.parentName || themeConfig.brand.name,
-          url: themeConfig.site.baseUrl,
-        },
-      };
-      schemaData.push(localMovingCompanySchema);
-
-      // Localized Service Schema
-      const localServiceSchema = {
-        "@context": "https://schema.org",
-        "@type": "Service", // Use non-null assertion as destinationData is checked
-        serviceType: "Servicio de Mudanza Residencial y Comercial",
-        provider: {
-          "@type": "MovingCompany",
-          name: "Mudanzas Miranda",
-          telephone: "+5492615130910",
-          priceRange: "$$",
-          image:
-            "https://mudanzasmendoza.com.ar/img/mudanzas-miranda-1200.jpg",
-        },
-        areaServed: {
-          "@type": "AdministrativeArea", // Use non-null assertion as destinationData is checked
-          name: destinationData.name,
-          containedInPlace: {
-            "@type": "AdministrativeArea",
-            name: "Mendoza", // Use non-null assertion as destinationData is checked
-          },
-        },
-        name: `Mudanzas en ${destinationData.name}`,
-        description: destinationData.description,
-      };
-      schemaData.push(localServiceSchema);
-
       // Local FAQ Page Schema for Destination Page
       const destFaqSchema = {
         "@context": "https://schema.org",
@@ -350,7 +258,7 @@ export default function SEO({
             name: `¿Hacen mudanzas y fletes en ${destinationData.name}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Sí, en Mudanzas Miranda brindamos cobertura total de fletes, mudanzas residenciales, corporativas y traslados especiales en ${destinationData.name}, con unidades habilitadas y personal calificado.`,
+              text: `Esta guía reúne información sobre mudanzas y fletes en ${destinationData.name}, Mendoza, para ayudarte a planificar el traslado y preparar una consulta.`,
             },
           },
           {
@@ -359,14 +267,6 @@ export default function SEO({
             acceptedAnswer: {
               "@type": "Answer",
               text: `Las tarifas para traslados en ${destinationData.name} se calculan en base al volumen de tu carga, cantidad de ayudantes necesarios y el trayecto. Podés solicitar tu presupuesto en segundos usando nuestro cotizador online gratuito.`,
-            },
-          },
-          {
-            "@type": "Question", // Use non-null assertion as destinationData is checked
-            name: `¿Las mudanzas en ${destinationData.name} cuentan con seguro?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Sí, todos nuestros fletes y mudanzas en ${destinationData.name} y en todo el territorio mendocino cuentan con póliza de seguro de carga para total tranquilidad sobre tus bienes.`,
             },
           },
         ],
@@ -412,11 +312,11 @@ export default function SEO({
         "dateModified": blogArticleData.date,
         "author": {
           "@type": "Person",
-          "name": blogArticleData.author || "Mudanzas Miranda",
+          "name": blogArticleData.author || "Equipo editorial de Mudanzas en Mendoza",
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Mudanzas Miranda",
+          "name": "Mudanzas en Mendoza",
           "logo": {
             "@type": "ImageObject",
             "url": "https://mudanzasmendoza.com.ar/img/logo-light.svg",
