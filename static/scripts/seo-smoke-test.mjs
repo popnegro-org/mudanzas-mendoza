@@ -7,6 +7,9 @@ const home = read("../index.html");
 const app = read("../src/theme/MendozaHomeShell.tsx");
 const router = read("../src/main.tsx");
 const whatsapp = read("../src/components/WhatsAppWidget.tsx");
+const quoteForm = read("../src/components/QuoteForm.tsx");
+const header = read("../src/components/layout/Header.tsx");
+const homeTheme = read("../src/theme/MendozaHome.tsx");
 const styles = read("../src/index.css");
 const theme = read("../src/theme/theme.config.ts");
 const destinations = read("../src/data/destinations.ts");
@@ -47,5 +50,12 @@ assert.equal(vercel.cleanUrls, false);
 assert.ok(!vercel.redirects.some((item) => item.source === "/mudanzas-en-mendoza.html"));
 assert.match(sitemap, /<loc>https:\/\/mudanzasmendoza\.com\.ar\/mudanzas-en-mendoza\.html<\/loc>/);
 assert.ok(existsSync(new URL("../public/img/mudanzas-mendoza-header-lg.webp", import.meta.url)), "Brand-aligned hero and social image must exist");
+
+assert.match(quoteForm, /themeConfig\.contact\.phone\.replace\(/, "Quote form must use the configured contact number");
+assert.doesNotMatch(quoteForm, /Av\. San Martín, Mendoza|Ubicación actual \(Cerca de Ciudad de Mendoza/, "Geolocation must not fabricate an address");
+assert.match(quoteForm, /Fecha estimada \(opcional\)/);
+assert.match(quoteForm, /Correo electrónico \(opcional\)/);
+assert.match(header, /ctaHref="\/#quote-form-container"/);
+assert.match(homeTheme, /href="#quote-form-container"/);
 
 console.log("SEO smoke tests passed: homepage and hub metadata, local Maipú links, brand separation, schema, sitemap and route preservation.");
