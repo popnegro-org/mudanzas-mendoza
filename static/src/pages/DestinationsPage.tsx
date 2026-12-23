@@ -34,8 +34,10 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
     () => destinations.filter((destination) => {
       if (destination.isDistrict) return false;
       if (!normalizedQuery) return true;
+      const normalize = (value: string) =>
+        value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es-AR");
       return [destination.name, destination.region, destination.heroSubheadline]
-        .some((value) => value.toLocaleLowerCase("es-AR").includes(normalizedQuery));
+        .some((value) => normalize(value).includes(normalize(normalizedQuery)));
     }),
     [normalizedQuery],
   );
@@ -67,13 +69,13 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-green-500/10 border border-brand-green-500/20 text-brand-green-600 text-xs font-bold uppercase tracking-wider">
             <MapPin className="w-4 h-4" aria-hidden="true" />
-            Cobertura en Toda la Provincia
+            Cobertura en Mendoza
           </div>
           <h1 className="page-hero-title max-w-4xl mx-auto">
             Mudanzas y fletes en <span className="text-brand-green-600">Mendoza</span>: departamentos y distritos
           </h1>
           <p className="hero-description max-w-3xl mx-auto font-medium">
-            Buscá tu localidad o departamento para conocer cobertura, logística local y cómo planificar tu mudanza con información clara.
+            Buscá tu localidad o departamento y consultá la disponibilidad del servicio según el origen, el destino y la fecha de tu mudanza.
           </p>
         </div>
       </section>
@@ -108,10 +110,11 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
           ) : regions.map((region) => {
             const meta = REGION_META[region] ?? {
               icon: MapPin,
-              description: "Cobertura local con apoyo operativo en toda la zona.",
+              description: "Localidades de la zona incluidas en el índice. Consultá disponibilidad para tu recorrido.",
             };
             const Icon = meta.icon;
             const regionDeps = departments.filter((d) => d.region === region);
+            if (regionDeps.length === 0) return null;
 
             return (
               <div key={region} className="space-y-6">
@@ -154,7 +157,7 @@ export default function DestinationsPage({ handleNavigation }: DestinationsPageP
 
       <FormSection
         title="¿Listo para planificar tu mudanza en Mendoza?"
-        description="Completá el cotizador interactivo. Brindamos soporte en los destinos listados arriba."
+        description="Completá el cotizador para consultar disponibilidad y coordinar el traslado según tu recorrido."
         className="py-16 bg-white border-t border-slate-200"
       />
     </motion.div>
