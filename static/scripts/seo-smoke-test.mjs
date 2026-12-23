@@ -57,5 +57,9 @@ assert.match(quoteForm, /Fecha estimada \(opcional\)/);
 assert.match(quoteForm, /Correo electrónico \(opcional\)/);
 assert.match(header, /ctaHref="\/#quote-form-container"/);
 assert.match(homeTheme, /href="#quote-form-container"/);
+assert.match(homeTheme, /<details key={question}/, "Homepage FAQs must use native accessible disclosure controls");
+assert.match(homeTheme, /Mudanzas en Mendoza, con una planificación más sencilla/);
+assert.match(header, /label: "Preguntas frecuentes"/);
+assert.match(header, /label: "Cobertura"/);
 
 console.log("SEO smoke tests passed: homepage and hub metadata, local Maipú links, brand separation, schema, sitemap and route preservation.");
