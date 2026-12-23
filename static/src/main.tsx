@@ -2,6 +2,7 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 
 import MendozaHomeShell from "./theme/MendozaHomeShell.tsx";
+import WhatsAppWidget from "./components/WhatsAppWidget.tsx";
 import "./index.css";
 
 const App = React.lazy(() => import("./App.tsx"));
@@ -15,14 +16,17 @@ function RootRouter() {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  if (path === "/") {
-    return <MendozaHomeShell />;
-  }
-
   return (
-    <React.Suspense fallback={null}>
-      <App />
-    </React.Suspense>
+    <>
+      {path === "/" ? (
+        <MendozaHomeShell />
+      ) : (
+        <React.Suspense fallback={null}>
+          <App />
+        </React.Suspense>
+      )}
+      <WhatsAppWidget />
+    </>
   );
 }
 
