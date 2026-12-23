@@ -52,8 +52,8 @@ export default function Header({ activePage, onNavigate }: HeaderProps) {
           { label: "Preguntas", href: sectionHref("faq") },
           { label: "Blog", href: "/blog", active: isBlog },
         ]}
-        ctaLabel="Pedir presupuesto"
-        ctaHref={themeConfig.contact.whatsappUrl}
+        ctaLabel="Cotizar mi mudanza"
+        ctaHref="/#quote-form-container"
         mobileCtaLabel="Chatear por WhatsApp"
         onNavigate={navigate}
       />
